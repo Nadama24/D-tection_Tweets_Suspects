@@ -1,0 +1,20 @@
+# Environnements
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Données et artefacts versionnés par DVC (pas par Git)
+/data/raw/tweets_suspect.csv
+/data/processed
+/data/features
+/models/*.joblib
+/models/*.txt
+
+# DVC cache local (remote de démonstration)
+/dvc-storage
+
+# Divers
+.DS_Store
+.ipynb_checkpoints/
+*.log

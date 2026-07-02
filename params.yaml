@@ -1,0 +1,32 @@
+preprocess:
+  raw_path: data/raw/tweets_suspect.csv
+  output_dir: data/processed
+  test_size: 0.2
+  random_state: 42
+  drop_duplicates: true
+  min_length: 3          # tweets plus courts que 3 caractères après nettoyage sont écartés
+
+featurize:
+  method: tfidf          # tfidf | bow
+  max_features: 20000
+  ngram_min: 1
+  ngram_max: 2
+  min_df: 2
+
+train:
+  imbalance_strategy: class_weight   # class_weight | smote | undersample | none
+  models:
+    - logistic_regression
+    - naive_bayes
+    - random_forest
+    - linear_svm
+  cv_folds: 3
+  random_state: 42
+
+optimize:
+  search_type: grid       # grid | random
+  n_iter: 20              # utilisé seulement si search_type = random
+  model_to_tune: logistic_regression
+
+evaluate:
+  threshold: 0.5
